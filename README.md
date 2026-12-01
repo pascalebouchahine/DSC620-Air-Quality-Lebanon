@@ -358,3 +358,80 @@ I executed the pipeline locally, investigated execution errors, implemented revi
 - GeoNames geographical database.
 - Python, pandas, SciPy, SQLite, Plotly, Dash, and pytest.
 - Lebanese American University — DSC620 Data Engineering.
+
+
+---
+
+## Verification and Reproducibility Results
+
+### Continuous Integration (GitHub Actions)
+
+The project was successfully validated using GitHub Actions on an independent Linux environment with Python 3.13.18.
+
+| Validation step | Result |
+|---|---|
+| Dependency installation | PASS |
+| Dependency compatibility | PASS |
+| Python syntax validation | PASS |
+| Quarantine test | PASS |
+| Daylight saving time test | PASS |
+| End-to-end pipeline test | PASS |
+| Separate fixture-based pipeline execution | PASS |
+| Test evidence upload | PASS |
+
+All three automated tests passed in 0.59 seconds.
+The separate end-to-end test passed in 0.48 seconds.
+The complete validation job finished in 47 seconds.
+
+The fixture-based pipeline loaded eight fact records, with zero unmatched records, zero quarantined records, and successful idempotence verification.
+
+A non-blocking Node.js deprecation warning was reported for the GitHub Actions dependencies. All workflow steps completed successfully.
+
+### Fresh-Clone Reproducibility Test
+
+On December 1, 2026, the repository was cloned into a separate directory on Windows and tested using a newly created Python 3.13.7 virtual environment.
+
+All dependencies were installed from requirements.txt without dependency conflicts. All three automated tests passed in 2.28 seconds.
+
+A live pipeline execution was performed for January 2025:
+
+```bash
+python run_pipeline.py --months 2025-01
+```
+
+The resulting warehouse was independently verified:
+
+| Verification metric | Result |
+|---|---:|
+| Air quality input records | 5,952 |
+| Weather input records | 5,952 |
+| GeoNames input records | 24,746 |
+| Successfully matched records | 5,952 |
+| Unmatched records | 0 |
+| Loaded fact records | 2,976 |
+| City dimension records | 4 |
+| Datetime dimension records | 744 |
+| Records per city | 744 |
+| Quarantined records | 0 |
+| Duplicate fact keys | 0 |
+| Foreign key violations | 0 |
+| SQLite integrity check | OK |
+| Idempotence | True |
+
+The difference between matched and loaded records results from extracting an additional UTC month and subsequently restricting the warehouse to the requested Lebanese local-time reporting period.
+
+The dashboard was successfully launched from the fresh clone, and dashboard callback requests returned HTTP status 200.
+
+The January-only test was conducted separately from the original full-year warehouse, preserving the original 35,040 fact records.
+
+### Reproducibility Conclusion
+
+The project has been successfully tested in three environments:
+
+1. Original Windows development environment.
+2. Independent GitHub Actions Linux environment.
+3. Fresh Windows clone with a newly created virtual environment.
+
+These results demonstrate successful dependency installation, automated testing, live data extraction, transformation, warehouse construction, idempotence, and dashboard execution.
+
+Supporting verification evidence is available in `docs/evidence/`.

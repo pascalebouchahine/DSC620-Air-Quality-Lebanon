@@ -1,0 +1,191 @@
+(.venv) PS C:\Users\pbouchahine\Downloads\DSC620_Fresh_Clone_Test> python -m pytest -v
+========================================== test session starts ==========================================
+platform win32 -- Python 3.13.7, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\pbouchahine\Downloads\DSC620_Fresh_Clone_Test\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\pbouchahine\Downloads\DSC620_Fresh_Clone_Test
+plugins: dash-3.2.0
+collected 3 items                                                                                        
+
+tests/test_pipeline.py::test_quarantine PASSED                                                     [ 33%]
+tests/test_pipeline.py::test_dst PASSED                                                            [ 66%]
+tests/test_pipeline.py::test_end_to_end PASSED                                                     [100%]
+
+=========================================== 3 passed in 2.28s ===========================================
+(.venv) PS C:\Users\pbouchahine\Downloads\DSC620_Fresh_Clone_Test> Get-Location
+
+Path                                                  
+----                                                  
+C:\Users\pbouchahine\Downloads\DSC620_Fresh_Clone_Test
+
+
+(.venv) PS C:\Users\pbouchahine\Downloads\DSC620_Fresh_Clone_Test> python run_pipeline.py --months 2025-01
+
+2026-12-01 11:21:22,355 INFO Loaded 2976 facts; quarantine 0; replay identical
+{
+  "raw": "C:\\Users\\pbouchahine\\Downloads\\DSC620_Fresh_Clone_Test\\data\\raw\\7d7ca470a9354b3cb62dcbb68488150b",
+  "counts": {
+    "air_quality": {
+      "input": 5952,
+      "staged": 5952,
+      "quarantined": 0
+    },
+    "weather": {
+      "input": 5952,
+      "staged": 5952,
+      "quarantined": 0
+    },
+    "geonames": {
+      "input": 24746,
+      "staged": 24746,
+      "quarantined": 0
+    }
+  },
+  "joins": {
+    "air_before": 5952,
+    "weather_before": 5952,
+    "outer_join": 5952,
+    "matched": 5952,
+    "unmatched": 0,
+    "after_city_join": 5952
+  },
+  "loaded": 2976,
+  "quarantine": 0,
+  "idempotent": true
+}
+(.venv) PS C:\Users\pbouchahine\Downloads\DSC620_Fresh_Clone_Test> python verify_warehouse.py
+
+=================================================================
+1. DATABASE TABLES
+=================================================================
+name
+dim_city
+dim_datetime
+fact_city_hour
+quarantine
+stg_air_quality
+stg_geonames
+stg_weather
+
+=================================================================
+2. FACT TABLE COUNT
+=================================================================
+total_facts
+2976
+
+=================================================================
+3. CITY DIMENSION
+=================================================================
+geonameid | city | name | latitude | longitude | population
+276781 | Beirut | Beirut | 33.89332 | 35.50157 | 1916100
+268064 | Sidon | Sidon | 33.55751 | 35.37148 | 163554
+266826 | Tripoli | Tripoli | 34.43352 | 35.84415 | 229398
+266045 | Zahle | Zahlé | 33.84675 | 35.90203 | 78145
+
+=================================================================
+4. DATETIME DIMENSION COUNT
+=================================================================
+COUNT(*)
+744
+
+=================================================================
+5. RECORDS PER CITY
+=================================================================
+city | records
+Beirut | 744
+Sidon | 744
+Tripoli | 744
+Zahle | 744
+
+=================================================================
+6. DATE COVERAGE
+=================================================================
+MIN(time_local) | MAX(time_local)
+2025-01-01T00:00:00+02:00 | 2025-01-31T23:00:00+02:00
+
+=================================================================
+7. DUPLICATE FACT KEYS
+=================================================================
+COUNT(*)
+0
+
+=================================================================
+8. QUARANTINE COUNT
+=================================================================
+COUNT(*)
+0
+
+=================================================================
+9. FOREIGN KEY VIOLATIONS
+=================================================================
+table | rowid | parent | fkid
+No rows returned.
+
+=================================================================
+10. DATABASE INTEGRITY
+=================================================================
+integrity_check
+ok
+
+=================================================================
+11. AVERAGE PM2.5 BY CITY
+=================================================================
+city | avg_pm25
+Beirut | 29.5
+Zahle | 25.59
+Tripoli | 22.14
+Sidon | 20.14
+
+=================================================================
+12. MONTHLY PM2.5 BY CITY
+=================================================================
+month | city | hours | avg_pm25
+2025-01 | Beirut | 744 | 29.5
+2025-01 | Zahle | 744 | 25.59
+2025-01 | Tripoli | 744 | 22.14
+2025-01 | Sidon | 744 | 20.14
+
+=================================================================
+13. WET VS DRY HOURS
+=================================================================
+city | wet_hour | hours | avg_pm25
+Beirut | 0 | 706 | 29.88
+Beirut | 1 | 38 | 22.44
+Sidon | 0 | 707 | 20.5
+Sidon | 1 | 37 | 13.38
+Tripoli | 0 | 705 | 22.38
+Tripoli | 1 | 39 | 17.79
+Zahle | 0 | 716 | 25.87
+Zahle | 1 | 28 | 18.37
+
+Warehouse verification completed.
+(.venv) PS C:\Users\pbouchahine\Downloads\DSC620_Fresh_Clone_Test> python -m dashboard.app
+Dash is running on http://127.0.0.1:8050/
+
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:8050
+Press CTRL+C to quit
+127.0.0.1 - - [01/Dec/2026 11:21:59] "GET /?utm_source=chatgpt.com HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:21:59] "GET /_dash-component-suites/dash/deps/polyfill@7.v3_2_0m1796116712.12.1.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:21:59] "GET /_dash-component-suites/dash/deps/react@18.v3_2_0m1796116712.3.1.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:21:59] "GET /_dash-component-suites/dash/deps/prop-types@15.v3_2_0m1796116712.8.1.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:21:59] "GET /_dash-component-suites/dash/dash-renderer/build/dash_renderer.v3_2_0m1796116711.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:21:59] "GET /_dash-component-suites/dash/deps/react-dom@18.v3_2_0m1796116712.3.1.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:21:59] "GET /_dash-component-suites/dash/dcc/dash_core_components.v3_2_0m1796116712.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:21:59] "GET /_dash-component-suites/dash/dcc/dash_core_components-shared.v3_2_0m1796116712.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:21:59] "GET /_dash-component-suites/dash/html/dash_html_components.v3_0_4m1796116712.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:21:59] "GET /_dash-component-suites/dash/dash_table/bundle.v6_0_4m1796116711.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:22:00] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:22:00] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:22:00] "GET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1" 304 -
+127.0.0.1 - - [01/Dec/2026 11:22:00] "GET /_dash-component-suites/dash/dcc/async-dropdown.js HTTP/1.1" 304 -
+127.0.0.1 - - [01/Dec/2026 11:22:00] "GET /_dash-component-suites/dash/dash_table/async-highlight.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:22:00] "GET /_dash-component-suites/dash/dash_table/async-table.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:22:00] "GET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1" 304 -
+127.0.0.1 - - [01/Dec/2026 11:22:04] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:23:04] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:23:05] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:23:05] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:23:06] "POST /_dash-update-component HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 11:23:07] "POST /_dash-update-component HTTP/1.1" 200 -

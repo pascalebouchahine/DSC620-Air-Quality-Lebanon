@@ -1,0 +1,120 @@
+Skip to content
+pascalebouchahine
+DSC620-Air-Quality-Lebanon
+Repository navigation
+Code
+Issues
+Pull requests
+Actions
+Projects
+Security and quality
+Insights
+Settings
+DSC620 Pipeline CI
+Initial commit: DSC620 final data engineering project #1
+All jobs
+Run details
+Annotations
+1 warning
+Automated Pipeline Validation
+succeeded 6 minutes ago in 47s
+Search logs
+1s
+4s
+2s
+27s
+0s
+0s
+2s
+Run python -m pytest -v --junitxml=pytest-report.xml
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/DSC620-Air-Quality-Lebanon/DSC620-Air-Quality-Lebanon
+plugins: dash-3.2.0
+collecting ... collected 3 items
+
+tests/test_pipeline.py::test_quarantine PASSED                           [ 33%]
+tests/test_pipeline.py::test_dst PASSED                                  [ 66%]
+tests/test_pipeline.py::test_end_to_end PASSED                           [100%]
+
+- generated xml file: /home/runner/work/DSC620-Air-Quality-Lebanon/DSC620-Air-Quality-Lebanon/pytest-report.xml -
+============================== 3 passed in 0.59s ===============================
+2s
+Run python -m pytest tests/test_pipeline.py::test_end_to_end -v -s
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/DSC620-Air-Quality-Lebanon/DSC620-Air-Quality-Lebanon
+plugins: dash-3.2.0
+collecting ... collected 1 item
+
+tests/test_pipeline.py::test_end_to_end {
+  "raw": "/tmp/pytest-of-runner/pytest-1/test_end_to_end0/fixture",
+  "counts": {
+    "air_quality": {
+      "input": 8,
+      "staged": 8,
+      "quarantined": 0
+    },
+    "weather": {
+      "input": 8,
+      "staged": 8,
+      "quarantined": 0
+    },
+    "geonames": {
+      "input": 4,
+      "staged": 4,
+      "quarantined": 0
+    }
+  },
+  "joins": {
+    "air_before": 8,
+    "weather_before": 8,
+    "outer_join": 8,
+    "matched": 8,
+    "unmatched": 0,
+    "after_city_join": 8
+  },
+  "loaded": 8,
+  "quarantine": 0,
+  "idempotent": true
+}
+{
+  "raw": "/tmp/pytest-of-runner/pytest-1/test_end_to_end0/fixture",
+  "counts": {
+    "air_quality": {
+      "input": 8,
+      "staged": 8,
+      "quarantined": 0
+    },
+    "weather": {
+      "input": 8,
+      "staged": 8,
+      "quarantined": 0
+    },
+    "geonames": {
+      "input": 4,
+      "staged": 4,
+      "quarantined": 0
+    }
+  },
+  "joins": {
+    "air_before": 8,
+    "weather_before": 8,
+    "outer_join": 8,
+    "matched": 8,
+    "unmatched": 0,
+    "after_city_join": 8
+  },
+  "loaded": 8,
+  "quarantine": 0,
+  "idempotent": true
+}
+PASSED
+
+============================== 1 passed in 0.48s ===============================
+1s
+4s
+1s
+0s

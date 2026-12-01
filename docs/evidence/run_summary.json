@@ -1,0 +1,127 @@
+{
+  "raw": "C:\\Users\\pbouchahine\\Downloads\\DSC620_T2_Final_Project\\T2_final\\data\\raw\\dc4e5c57284a4644bfde34272543dba7",
+  "months": [
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12"
+  ],
+  "profiles": {
+    "air_quality": {
+      "rows": 38016,
+      "nulls": {
+        "time": 0,
+        "pm2_5": 0,
+        "pm10": 0,
+        "city": 0,
+        "month_requested": 0
+      },
+      "duplicates": 0,
+      "numeric": {
+        "time": {
+          "min": 1733011200.0,
+          "max": 1767222000.0
+        },
+        "pm2_5": {
+          "min": 2.2,
+          "max": 94.5
+        },
+        "pm10": {
+          "min": 4.4,
+          "max": 202.2
+        }
+      }
+    },
+    "weather": {
+      "rows": 38016,
+      "nulls": {
+        "time": 0,
+        "temperature_2m": 0,
+        "precipitation": 0,
+        "wind_speed_10m": 0,
+        "city": 0,
+        "month_requested": 0
+      },
+      "duplicates": 0,
+      "numeric": {
+        "time": {
+          "min": 1733011200.0,
+          "max": 1767222000.0
+        },
+        "temperature_2m": {
+          "min": -4.9,
+          "max": 41.2
+        },
+        "precipitation": {
+          "min": 0.0,
+          "max": 15.9
+        },
+        "wind_speed_10m": {
+          "min": 0.0,
+          "max": 41.9
+        }
+      }
+    },
+    "geonames": {
+      "rows": 24746,
+      "nulls": {
+        "geonameid": 0,
+        "name": 0,
+        "ascii_name": 0,
+        "latitude": 0,
+        "longitude": 0,
+        "feature_class": 0,
+        "country": 0,
+        "population": 0
+      },
+      "duplicates": 0,
+      "numeric": {}
+    }
+  },
+  "counts": {
+    "air_quality": {
+      "input": 38016,
+      "staged": 38016,
+      "quarantined": 0
+    },
+    "weather": {
+      "input": 38016,
+      "staged": 38016,
+      "quarantined": 0
+    },
+    "geonames": {
+      "input": 24746,
+      "staged": 24746,
+      "quarantined": 0
+    }
+  },
+  "joins": {
+    "air_before": 38016,
+    "weather_before": 38016,
+    "outer_join": 38016,
+    "matched": 38016,
+    "unmatched": 0,
+    "after_city_join": 38016
+  },
+  "outside_local_period": 2976,
+  "loaded": 35040,
+  "quarantine": 0,
+  "idempotent": true,
+  "fingerprints": {
+    "dim_city": "803a5c4066d944d60cdf0da3c234720906f4771688575c7981bbeec2f0fa9f58",
+    "dim_datetime": "2a4d01477e8adc54da009ed22e629615e4be89fa089710a5c346ae5b7de22f1c",
+    "fact_city_hour": "aae4da0ac2a4c237c0f35698e592cac7e0551fd077deec37607e7b87ba293953",
+    "quarantine": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "stg_air_quality": "891c80d18ae711fd53a8a3c485916f030af5169d8123114493f8edf3a111f92c",
+    "stg_geonames": "b3fc017e65befa810d4002b516744a9cd6c44bdd74f49093b0e0f7ffc26ecf01",
+    "stg_weather": "1648f64cbb9483fc6164c0efa41356066ad0007ce004d2737250769eaea2c383"
+  }
+}
